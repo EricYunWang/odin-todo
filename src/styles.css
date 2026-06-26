@@ -35,9 +35,13 @@ body {
     display: grid;
     grid-template-columns: 1fr 3fr;
 }
-.project-bar{
+#project-bar{
     background-color: rgb(175, 91, 91);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
-.todo-list{
+#todo-list{
     background-color: blueviolet;
 }

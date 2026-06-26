@@ -18,4 +18,7 @@ export class Todo {
     modifyPriority(priority){
         this.priority = priority;
     }
+    getTitle(){
+        return this.title;
+    }
 }
