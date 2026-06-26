@@ -1,41 +1,11 @@
 import "./styles.css";
+import {Project} from "./project.js";
+import {Todo} from "./todo.js";
 
-class Project {
-    constructor(name){
-        this.name = name;
-        this.todoList = [];
-    }
-    addTodo(todo){
-        this.todoList.push(todo);
-    }
-    removeTodo(todo){
-        this.todoList = this.todoList.filter(item => item !== todo);
-    }
-    getTodos(){
-        return this.todoList;
-    }
-}
-
-class Todo {
-    constructor(title, description, dueDate, priority){
-        this.title = title;
-        this.description = description;
-        this.dueDate = dueDate;
-        this.priority = priority;
-    }
-    modifyTitle(title){
-        this.title = title;
-    }
-    modifyDescription(description){
-        this.description = description;
-    }
-    modifyDueDate(dueDate){
-        this.dueDate = dueDate;
-    }
-    modifyPriority(priority){
-        this.priority = priority;
-    }
-}
+const topbar = document.getElementById("top-bar");
+const logo = document.createElement('div');
+logo.classList.add('logo');
+topbar.appendChild(logo);
 
 let task1 = new Todo('task1', "one", '22/22', 'high');
 let task2 = new Todo('task2', "one", '22/22', 'high');
