@@ -15,6 +15,10 @@ export function render(){
     currentProject.getTodos().forEach(todo =>{
         const todoele = document.createElement("div");
         todoele.textContent = todo.title;
+        todoele.textContent += todo.description;
+        todoele.textContent += todo.dueDate;
+        todoele.textContent += todo.priority;
+        
         todoContent.appendChild(todoele);
     })
 

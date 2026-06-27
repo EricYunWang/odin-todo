@@ -3,15 +3,13 @@ import { projectManager } from "./projectManage.js";
 import { render } from "./render.js";
 
 const addProjectBtn = document.querySelector(`#addProj`);
-const dialog = document.getElementById('myDialog');
+const dialog = document.getElementById('projectDialog');
 const closeBtn = document.getElementById('closeDialogBtn');
 const submitBtn = document.getElementById('submitDialogBtn');
 const form = document.getElementById('myForm');
 const myInput = document.getElementById('inputBox');
 
 addProjectBtn.addEventListener('click', () => dialog.showModal());
-
-// 2. Close dialog window without submitting
 closeBtn.addEventListener('click', () => dialog.close());
 
 // addProjectBtn.addEventListener('click', function() {

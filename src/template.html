@@ -12,15 +12,29 @@
         <div id="project-bar">
             <div id="buttons">
                 <button id="addProj">Add project</button>
-                <dialog id="myDialog">
-                    <form id="myForm" action="/submit-endpoint" method="POST">
-                        <p>Enter your details:</p>
-                        <input type="text" name="projectName" id="inputBox" required>
-                        <button type="button" id="closeDialogBtn">Cancel</button>
-                        <button type="submit" id="submitDialogBtn">Confirm & Submit</button>
-                    </form>
-                </dialog>
+                    <dialog id="projectDialog">
+                        <form id="myForm" action="/submit-endpoint" method="POST">
+                            <label for="project-name">Project Name:</label>
+                            <input type="text" name="projectName" id="inputBox" required>
+                            <button type="button" id="closeDialogBtn">Cancel</button>
+                            <button type="submit" id="submitDialogBtn">Confirm & Submit</button>
+                        </form>
+                    </dialog>
                 <button id="addTodo">Add todo</button>
+                    <dialog id="todoDialog">
+                        <form id="myTodoForm" action="/submit-endpoint" method="POST">
+                            <label for="todo-name">TODO Title:</label>
+                            <input type="text" name="title" id="title" required>
+                            <label for="description">Description:</label>
+                            <input type="text" name="description" id="description" required>
+                            <label for="dueDate">Due Date:</label>
+                            <input type="text" name="dueDate" id="dueDate" required>
+                            <label for="priority">Priority:</label>
+                            <input type="text" name="priority" id="priority" required>
+                            <button type="button" id="closeDialogBtnTodo">Cancel</button>
+                            <button type="submit" id="submitDialogBtnTodo">Confirm & Submit</button>
+                        </form>
+                    </dialog>
                 <button id="set">set default</button>
             </div>
             <div id = projects></div>
