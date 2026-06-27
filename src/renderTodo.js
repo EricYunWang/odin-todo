@@ -1,4 +1,4 @@
-export function renderTodo(todo){
+export function renderTodo(project, todo){
     const todoContent = document.getElementById("todo-list");
     todoContent.innerHTML = '';
     if(!todo){

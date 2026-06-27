@@ -6,5 +6,3 @@ export function defaultProject(){
     project1.addTodo(defaultTodo());
     return project1;
 }
-
-

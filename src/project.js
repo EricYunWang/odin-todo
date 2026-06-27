@@ -1,7 +1,9 @@
-export class Project {
+
+export class Project{
     constructor(name){
         this.name = name;
         this.todoList = [];
+        this.state = 1;
     }
     addTodo(todo){
         this.todoList.push(todo);
@@ -11,5 +13,8 @@ export class Project {
     }
     getTodos(){
         return this.todoList;
+    }
+    changeState(state){
+        this.state = state;
     }
 }
