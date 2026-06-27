@@ -1,4 +1,3 @@
-
 export class Project{
     constructor(name){
         this.name = name;
@@ -16,5 +15,8 @@ export class Project{
     }
     changeState(state){
         this.state = state;
+    }
+    getName(){
+        return this.name;
     }
 }

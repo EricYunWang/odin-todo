@@ -5,13 +5,13 @@ export function renderTodo(project, todo){
         console.log("no todo");
     }
       // Create and append the HTML elements
-  const titleElement = document.createElement('h2');
-  titleElement.textContent = todo.title;
+    const titleElement = document.createElement('h2');
+    titleElement.textContent = todo.title;
 
-  const descElement = document.createElement('p');
-  descElement.textContent = todo.description;
+    const descElement = document.createElement('p');
+    descElement.textContent = todo.description;
 
-  todoContent.appendChild(titleElement);
-  todoContent.appendChild(descElement);
+    todoContent.appendChild(titleElement);
+    todoContent.appendChild(descElement);
 
 }

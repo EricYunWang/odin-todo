@@ -16,8 +16,8 @@ export class projectManage{
     removeProject(project){
         this.projects = this.projects.filter(item => item !== project);
     }
-    currentProject(){
-        return this.active;
+    getProjects(){
+        return this.projects;
     }
 }
 export const projectManager = new projectManage();
