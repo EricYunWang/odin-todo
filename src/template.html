@@ -12,6 +12,14 @@
         <div id="project-bar">
             <div id="buttons">
                 <button id="addProj">Add project</button>
+                <dialog id="myDialog">
+                    <form id="myForm" action="/submit-endpoint" method="POST">
+                        <p>Enter your details:</p>
+                        <input type="text" name="projectName" id="inputBox" required>
+                        <button type="button" id="closeDialogBtn">Cancel</button>
+                        <button type="submit" id="submitDialogBtn">Confirm & Submit</button>
+                    </form>
+                </dialog>
                 <button id="addTodo">Add todo</button>
                 <button id="set">set default</button>
             </div>

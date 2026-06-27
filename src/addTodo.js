@@ -1,4 +1,4 @@
-import {render} from "./renderProj.js";
+import {render} from "./render.js";
 import { Todo } from "./todo.js";
 import { projectManager } from "./projectManage.js";
 import { Project } from "./project.js";
