@@ -3,6 +3,7 @@ export class Project{
         this.name = name;
         this.todoList = [];
         this.state = 1;
+        this.id = crypto.randomUUID();
     }
     addTodo(todo){
         this.todoList.push(todo);
@@ -18,5 +19,11 @@ export class Project{
     }
     getName(){
         return this.name;
+    }
+    getId(){
+        return this.id;
+    }
+    removeAllTodo(){
+        this.todoList.length = 0;
     }
 }

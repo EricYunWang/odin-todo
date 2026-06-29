@@ -20,10 +20,8 @@ topbar.appendChild(logo);
 
 const setde = document.querySelector(`#set`);
 
-
-
 setde.addEventListener('click', function() {
-    projectManager.setActiveProject(defaultpro);
+    projectManager.removeProject(defaultpro);
     render();
 });
 

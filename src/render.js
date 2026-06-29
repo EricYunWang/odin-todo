@@ -10,9 +10,23 @@ export function render(){
         const projEle = document.createElement("div");
         projEle.textContent = projects.getName();
         projectBox.appendChild(projEle);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove";
+
+        removeBtn.addEventListener("click", () =>{
+            projectManager.removeProjectId(projects.getId());
+            projects.removeAllTodo();
+            projectManager.setFirstAsActive();
+            render();
+        });
+        projectBox.appendChild(removeBtn);
+
     })
     let currentProject = projectManager.getActiveProject();
-    currentProject.getTodos().forEach(todo =>{
+    console.log(currentProject);
+    // ? For optional chaining
+    currentProject?.getTodos().forEach(todo =>{
         const todoele = document.createElement("div");
         todoele.textContent = todo.title;
         todoele.textContent += todo.description;
