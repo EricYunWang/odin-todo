@@ -25,7 +25,7 @@ const prioInput = document.getElementById('priority');
 addTodoBtn.addEventListener('click', () => dialog.showModal());
 closeBtn.addEventListener('click', () => dialog.close());
 
-submitBtn.addEventListener('click', function(event){
+form.addEventListener('submit', function(event){
     event.preventDefault();
     const formData = new FormData(form);
     const title = formData.get("title");
@@ -34,6 +34,10 @@ submitBtn.addEventListener('click', function(event){
     const priority = formData.get("priority");
     let newTodo = new Todo (title, description, dueDate, priority);
     console.log(newTodo);
+    if(projectManager.getActiveProject() == undefined){
+        alert("Add a Project first!");
+        return;
+    }
     (projectManager.getActiveProject()).addTodo(newTodo);
     render();
     titleInput.value = '';

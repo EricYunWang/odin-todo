@@ -13,7 +13,7 @@
             <div id="buttons">
                 <button id="addProj">Add project</button>
                     <dialog id="projectDialog">
-                        <form id="myForm" action="/submit-endpoint" method="POST">
+                        <form id="myForm" action="/submit-endpoint" method="post">
                             <label for="project-name">Project Name:</label>
                             <input type="text" name="projectName" id="inputBox" required>
                             <button type="button" id="closeDialogBtn">Cancel</button>
@@ -22,7 +22,7 @@
                     </dialog>
                 <button id="addTodo">Add todo</button>
                     <dialog id="todoDialog">
-                        <form id="myTodoForm" action="/submit-endpoint" method="POST">
+                        <form id="myTodoForm" action="/submit-endpoint" method="post">
                             <label for="todo-name">TODO Title:</label>
                             <input type="text" name="title" id="title" required>
                             <label for="description">Description:</label>

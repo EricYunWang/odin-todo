@@ -19,7 +19,7 @@ closeBtn.addEventListener('click', () => dialog.close());
 //     render();
 // });
 
-submitBtn.addEventListener('click', function(event){
+form.addEventListener('submit', function(event){
     event.preventDefault();
     const formData = new FormData(form);
     const projectname = formData.get("projectName");

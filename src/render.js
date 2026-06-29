@@ -22,9 +22,17 @@ export function render(){
         });
         projectBox.appendChild(removeBtn);
 
+        const setButton = document.createElement("button");
+        setButton.textContent = "Set As Active";
+        setButton.addEventListener("click", () =>{
+            projectManager.setActiveProject(projects);
+            render();
+        });
+        projectBox.appendChild(setButton);
+
+
     })
     let currentProject = projectManager.getActiveProject();
-    console.log(currentProject);
     // ? For optional chaining
     currentProject?.getTodos().forEach(todo =>{
         const todoele = document.createElement("div");
