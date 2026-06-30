@@ -37,6 +37,9 @@ export function render(){
         removeBtn.textContent = "Remove";
 
         removeBtn.addEventListener("click", () =>{
+            if(!confirm("Confirm Deleting This Project")){
+                return;
+            }
             projectManager.removeProjectId(projects.getId());
             projects.removeAllTodo();
             projectManager.setFirstAsActive();
@@ -66,21 +69,42 @@ export function render(){
     let currentProject = projectManager.getActiveProject();
     // ? For optional chaining
     currentProject?.getTodos().forEach(todo =>{
+        const cardDiv = document.createElement("div");
+        cardDiv.classList.add('cardDiv');
         const todoTitle = document.createElement("div");
         const todoDesc = document.createElement("div");
         const todoDue = document.createElement("div");
         const todoPrio = document.createElement("div");
+        const todoDeleteBtn = document.createElement("btn");
+        todoDeleteBtn.classList.add("todoDeleteBtn");
         // todoele.classList.add("todoList");
         todoTitle.textContent = todo.title;
-
         todoDesc.textContent = todo.description;
         todoDue.textContent = todo.dueDate;
         todoPrio.textContent = todo.priority;
+        todoDeleteBtn.textContent = "X";
         
-        todoContent.appendChild(todoTitle);
-        todoContent.appendChild(todoDesc);
-        todoContent.appendChild(todoDue);
-        todoContent.appendChild(todoPrio);
+        cardDiv.appendChild(todoTitle);
+        cardDiv.appendChild(todoDue);
+
+        cardDiv.addEventListener('mouseover', function(){
+            this.style.opacity = '0.8';
+        });
+        cardDiv.addEventListener('mouseout', function(){
+            this.style.opacity = '1.0';
+        });
+        cardDiv.addEventListener("click", () =>{
+            render();
+        });
+        todoDeleteBtn.addEventListener("click", () =>{
+            if(!confirm("Confirm Deleting This TODO")){
+                return;
+            }
+            currentProject.removeTodo(todo);
+        });
+        cardDiv.appendChild(todoDeleteBtn);
+
+        todoContent.appendChild(cardDiv);
     })
 
 }
