@@ -83,6 +83,13 @@ export function render(){
         todoDue.textContent = todo.dueDate;
         todoPrio.textContent = todo.priority;
         todoDeleteBtn.textContent = "X";
+
+        const hiddenDiv = document.createElement("div");
+        hiddenDiv.classList.add("hidden");
+        hiddenDiv.id = 'hiddenDiv';
+        const detailEsc = document.createElement("btn");
+        detailEsc.classList.add("hiddenEScBtn");
+        detailEsc.textContent = "X";
         
         cardDiv.appendChild(todoTitle);
         cardDiv.appendChild(todoDue);
@@ -93,8 +100,8 @@ export function render(){
         cardDiv.addEventListener('mouseout', function(){
             this.style.opacity = '1.0';
         });
-        cardDiv.addEventListener("click", () =>{
-            render();
+        cardDiv.addEventListener("click", (event) =>{
+            hiddenDiv.classList.remove("hidden");
         });
         todoDeleteBtn.addEventListener("click", () =>{
             if(!confirm("Confirm Deleting This TODO")){
@@ -102,9 +109,12 @@ export function render(){
             }
             currentProject.removeTodo(todo);
         });
+        detailEsc.addEventListener("click", () =>{
+            hiddenDiv.classList.add("hidden");
+        });
+        hiddenDiv.appendChild(detailEsc);
         cardDiv.appendChild(todoDeleteBtn);
-
         todoContent.appendChild(cardDiv);
+        todoContent.appendChild(hiddenDiv);
     })
-
 }
