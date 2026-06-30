@@ -4,14 +4,36 @@ import { projectManager } from "./projectManage.js";
 export function render(){
     const projectBox = document.getElementById("projects");
     const todoContent = document.getElementById("todo-list");
+    const singleProject = document.createElement("div");
+    const buttonBox = document.createElement("div");
+    singleProject.classList.add("singleProjectBox");
+    buttonBox.classList.add("buttonBox");
     projectBox.innerHTML = '';
+    singleProject.innerHTML = '';
     todoContent.innerHTML = '';
     projectManager.getProjects().forEach(projects =>{
-        const projEle = document.createElement("div");
+        const singleProject = document.createElement("div");
+        const buttonBox = document.createElement("div");
+        singleProject.classList.add("singleProjectBox");
+        buttonBox.classList.add("buttonBox");
+        const projEle = document.createElement("h1");
         projEle.textContent = projects.getName();
-        projectBox.appendChild(projEle);
+        singleProject.appendChild(projEle);
+            
+        projEle.addEventListener('mouseover', function(){
+            this.style.opacity = '0.5';
+        });
+        projEle.addEventListener('mouseout', function(){
+            this.style.opacity = '1.0';
+        });
+
+        projEle.addEventListener("click", () =>{
+            projectManager.setActiveProject(projects);
+            render();
+        });
 
         const removeBtn = document.createElement("button");
+        removeBtn.classList.add("removeBtn");
         removeBtn.textContent = "Remove";
 
         removeBtn.addEventListener("click", () =>{
@@ -20,15 +42,15 @@ export function render(){
             projectManager.setFirstAsActive();
             render();
         });
-        projectBox.appendChild(removeBtn);
+        buttonBox.appendChild(removeBtn);
 
-        const setButton = document.createElement("button");
-        setButton.textContent = "Set As Active";
-        setButton.addEventListener("click", () =>{
-            projectManager.setActiveProject(projects);
-            render();
-        });
-        projectBox.appendChild(setButton);
+        // const setButton = document.createElement("button");
+        // setButton.textContent = "Set As Active";
+        // setButton.addEventListener("click", () =>{
+        //     projectManager.setActiveProject(projects);
+        //     render();
+        // });
+        // singleProject.appendChild(setButton);
 
         const modifyBtn = document.createElement("button");
         modifyBtn.textContent = "Modify";
@@ -37,7 +59,9 @@ export function render(){
             projects.setName(inputName);
             render();
         });
-        projectBox.appendChild(modifyBtn);
+        buttonBox.appendChild(modifyBtn);
+        singleProject.appendChild(buttonBox);
+        projectBox.appendChild(singleProject);
     })
     let currentProject = projectManager.getActiveProject();
     // ? For optional chaining
@@ -58,4 +82,5 @@ export function render(){
         todoContent.appendChild(todoDue);
         todoContent.appendChild(todoPrio);
     })
+
 }

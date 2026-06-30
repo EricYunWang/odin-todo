@@ -27,9 +27,9 @@ profile.appendChild(user);
 
 const setde = document.querySelector(`#set`);
 
-setde.addEventListener('click', function() {
-    projectManager.removeProject(defaultpro);
-    render();
-});
+// setde.addEventListener('click', function() {
+//     projectManager.removeProject(defaultpro);
+//     render();
+// });
 
 
