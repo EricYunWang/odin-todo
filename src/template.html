@@ -21,6 +21,7 @@
     </div>
 
     <div id="project-bar">
+
         <div class="time">
             <div class="today">
                 <img class="icon" src="calendar-today.svg">
@@ -34,34 +35,36 @@
                 <p>Calendar</p>
             </div>
         </div>
-        <div id="buttons">
-            <button id="addProj">Add project</button>
-                <dialog id="projectDialog">
-                    <form id="myForm" action="/submit-endpoint" method="post">
-                        <label for="project-name">Project Name:</label>
-                        <input type="text" name="projectName" id="inputBox" required>
-                        <button type="button" id="closeDialogBtn">Cancel</button>
-                        <button type="submit" id="submitDialogBtn">Confirm & Submit</button>
-                    </form>
-                </dialog>
-            <button id="addTodo">Add todo</button>
-                <dialog id="todoDialog">
-                    <form id="myTodoForm" action="/submit-endpoint" method="post">
-                        <label for="todo-name">TODO Title:</label>
-                        <input type="text" name="title" id="title" required>
-                        <label for="description">Description:</label>
-                        <input type="text" name="description" id="description" required>
-                        <label for="dueDate">Due Date:</label>
-                        <input type="text" name="dueDate" id="dueDate" required>
-                        <label for="priority">Priority:</label>
-                        <input type="text" name="priority" id="priority" required>
-                        <button type="button" id="closeDialogBtnTodo">Cancel</button>
-                        <button type="submit" id="submitDialogBtnTodo">Confirm & Submit</button>
-                    </form>
-                </dialog>
-            <button id="set">set default</button>
+
+        <div id = projects>
         </div>
-        <div id = projects></div>
+
+        <div class="addButtons">
+            <button id="addProj">Add project</button>
+            <dialog id="projectDialog">
+                <form id="myForm" action="/submit-endpoint" method="post">
+                    <label for="project-name">Project Name:</label>
+                    <input type="text" name="projectName" id="inputBox" required>
+                    <button type="button" id="closeDialogBtn">Cancel</button>
+                    <button type="submit" id="submitDialogBtn">Confirm & Submit</button>
+                </form>
+            </dialog>
+            <button id="addTodo">Add todo</button>
+            <dialog id="todoDialog">
+                <form id="myTodoForm" action="/submit-endpoint" method="post">
+                    <label for="todo-name">TODO Title:</label>
+                    <input type="text" name="title" id="title" required>
+                    <label for="description">Description:</label>
+                    <input type="text" name="description" id="description" required>
+                    <label for="dueDate">Due Date:</label>
+                    <input type="text" name="dueDate" id="dueDate" required>
+                    <label for="priority">Priority:</label>
+                    <input type="text" name="priority" id="priority" required>
+                    <button type="button" id="closeDialogBtnTodo">Cancel</button>
+                    <button type="submit" id="submitDialogBtnTodo">Confirm & Submit</button>
+                </form>
+            </dialog>
+        </div>
     </div>
 
     <div id="todo-list">
