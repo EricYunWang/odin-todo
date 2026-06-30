@@ -30,18 +30,32 @@ export function render(){
         });
         projectBox.appendChild(setButton);
 
-
+        const modifyBtn = document.createElement("button");
+        modifyBtn.textContent = "Modify";
+        modifyBtn.addEventListener("click", () =>{
+            const inputName = prompt("New project name");
+            projects.setName(inputName);
+            render();
+        });
+        projectBox.appendChild(modifyBtn);
     })
     let currentProject = projectManager.getActiveProject();
     // ? For optional chaining
     currentProject?.getTodos().forEach(todo =>{
-        const todoele = document.createElement("div");
-        todoele.textContent = todo.title;
-        todoele.textContent += todo.description;
-        todoele.textContent += todo.dueDate;
-        todoele.textContent += todo.priority;
-        
-        todoContent.appendChild(todoele);
-    })
+        const todoTitle = document.createElement("div");
+        const todoDesc = document.createElement("div");
+        const todoDue = document.createElement("div");
+        const todoPrio = document.createElement("div");
+        // todoele.classList.add("todoList");
+        todoTitle.textContent = todo.title;
 
+        todoDesc.textContent = todo.description;
+        todoDue.textContent = todo.dueDate;
+        todoPrio.textContent = todo.priority;
+        
+        todoContent.appendChild(todoTitle);
+        todoContent.appendChild(todoDesc);
+        todoContent.appendChild(todoDue);
+        todoContent.appendChild(todoPrio);
+    })
 }

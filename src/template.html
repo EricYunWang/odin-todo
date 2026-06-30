@@ -7,41 +7,64 @@
 </head>
 <body>
     <div id="top-bar">
+        <div id="profile">
+            <img src="Piggy.svg" class="profile-pic" alt="pig profile picture" width="60px">
+        </div>
     </div>
-    <div id="content">
-        <div id="project-bar">
-            <div id="buttons">
-                <button id="addProj">Add project</button>
-                    <dialog id="projectDialog">
-                        <form id="myForm" action="/submit-endpoint" method="post">
-                            <label for="project-name">Project Name:</label>
-                            <input type="text" name="projectName" id="inputBox" required>
-                            <button type="button" id="closeDialogBtn">Cancel</button>
-                            <button type="submit" id="submitDialogBtn">Confirm & Submit</button>
-                        </form>
-                    </dialog>
-                <button id="addTodo">Add todo</button>
-                    <dialog id="todoDialog">
-                        <form id="myTodoForm" action="/submit-endpoint" method="post">
-                            <label for="todo-name">TODO Title:</label>
-                            <input type="text" name="title" id="title" required>
-                            <label for="description">Description:</label>
-                            <input type="text" name="description" id="description" required>
-                            <label for="dueDate">Due Date:</label>
-                            <input type="text" name="dueDate" id="dueDate" required>
-                            <label for="priority">Priority:</label>
-                            <input type="text" name="priority" id="priority" required>
-                            <button type="button" id="closeDialogBtnTodo">Cancel</button>
-                            <button type="submit" id="submitDialogBtnTodo">Confirm & Submit</button>
-                        </form>
-                    </dialog>
-                <button id="set">set default</button>
+    <div id="searchbar">
+        <div class="search">
+            <input type="search" class="grey-search-bar" placeholder="Search..">
+        </div>
+        <div>
+            <h3>Logout
+        </div>
+    </div>
+
+    <div id="project-bar">
+        <div class="time">
+            <div class="today">
+                <img class="icon" src="calendar-today.svg">
+                <p>Today</p></div>
+            <div class="sevenDays">
+                <img class="icon" src="view-week-outline.svg">
+                <p>Next 7 Days</p>
             </div>
-            <div id = projects></div>
+            <div class="calendar">
+                <img class="icon" src="calendar-blank-multiple.svg">
+                <p>Calendar</p>
+            </div>
         </div>
-        <div id="todo-list">
-            
+        <div id="buttons">
+            <button id="addProj">Add project</button>
+                <dialog id="projectDialog">
+                    <form id="myForm" action="/submit-endpoint" method="post">
+                        <label for="project-name">Project Name:</label>
+                        <input type="text" name="projectName" id="inputBox" required>
+                        <button type="button" id="closeDialogBtn">Cancel</button>
+                        <button type="submit" id="submitDialogBtn">Confirm & Submit</button>
+                    </form>
+                </dialog>
+            <button id="addTodo">Add todo</button>
+                <dialog id="todoDialog">
+                    <form id="myTodoForm" action="/submit-endpoint" method="post">
+                        <label for="todo-name">TODO Title:</label>
+                        <input type="text" name="title" id="title" required>
+                        <label for="description">Description:</label>
+                        <input type="text" name="description" id="description" required>
+                        <label for="dueDate">Due Date:</label>
+                        <input type="text" name="dueDate" id="dueDate" required>
+                        <label for="priority">Priority:</label>
+                        <input type="text" name="priority" id="priority" required>
+                        <button type="button" id="closeDialogBtnTodo">Cancel</button>
+                        <button type="submit" id="submitDialogBtnTodo">Confirm & Submit</button>
+                    </form>
+                </dialog>
+            <button id="set">set default</button>
         </div>
+        <div id = projects></div>
+    </div>
+
+    <div id="todo-list">
     </div>
 </body>
 </html>

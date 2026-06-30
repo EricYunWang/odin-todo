@@ -23,6 +23,9 @@ export class Project{
     getId(){
         return this.id;
     }
+    setName(newName){
+        this.name = newName;
+    }
     removeAllTodo(){
         this.todoList.length = 0;
     }

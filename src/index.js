@@ -13,10 +13,17 @@ projectManager.addProject(defaultpro);
 render();
 
 
-const topbar = document.getElementById("top-bar");
-const logo = document.createElement('div');
-logo.classList.add('logo');
-topbar.appendChild(logo);
+// const logoContent = document.getElementById("logo");
+// const logo = document.createElement('div');
+// logo.classList.add('logo');
+// logoContent.appendChild(logo);
+
+const profile = document.getElementById('top-bar');
+const user = document.createElement('div');
+user.classList.add('appTitle');
+user.textContent = "@UserDoWork";
+profile.appendChild(user);
+
 
 const setde = document.querySelector(`#set`);
 
