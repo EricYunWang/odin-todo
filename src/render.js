@@ -1,5 +1,7 @@
 import { Project } from "./project.js";
 import { projectManager } from "./projectManage.js";
+import { Todo } from "./todo.js";
+import { addDays } from "date-fns";
 
 export function render(){
     const projectBox = document.getElementById("projects");
@@ -71,25 +73,36 @@ export function render(){
     currentProject?.getTodos().forEach(todo =>{
         const cardDiv = document.createElement("div");
         cardDiv.classList.add('cardDiv');
-        const todoTitle = document.createElement("div");
+        let todoTitle = document.createElement("div");
         const todoDesc = document.createElement("div");
         const todoDue = document.createElement("div");
         const todoPrio = document.createElement("div");
         const todoDeleteBtn = document.createElement("btn");
         todoDeleteBtn.classList.add("todoDeleteBtn");
-        // todoele.classList.add("todoList");
         todoTitle.textContent = todo.title;
-        todoDesc.textContent = todo.description;
+        todoDesc.textContent = "Description: " + todo.description;
         todoDue.textContent = todo.dueDate;
-        todoPrio.textContent = todo.priority;
+        todoPrio.textContent = "Priority: " + todo.priority;
         todoDeleteBtn.textContent = "X";
 
+        
+
+        const hidden = document.createElement("div");
+        hidden.classList.add("hidden");
+        hidden.style.width = '1000px';
+        hidden.style.height = "1000px"
+        hidden.style.position = 'fixed';
+        hidden.style.top = '20%';  // Distance from top
+        hidden.style.left = '20%'; // Distance from right
+        // hidden.style.transform = 'translate(-50%, -50%)';
+
+        // Optional: Prevent users from accidentally resizing it
+        hidden.style.resize = 'none';
         const hiddenDiv = document.createElement("div");
-        hiddenDiv.classList.add("hidden");
         hiddenDiv.id = 'hiddenDiv';
         const detailEsc = document.createElement("btn");
         detailEsc.classList.add("hiddenEScBtn");
-        detailEsc.textContent = "X";
+        detailEsc.textContent = "Back";
         
         cardDiv.appendChild(todoTitle);
         cardDiv.appendChild(todoDue);
@@ -101,7 +114,7 @@ export function render(){
             this.style.opacity = '1.0';
         });
         cardDiv.addEventListener("click", (event) =>{
-            hiddenDiv.classList.remove("hidden");
+            hidden.classList.remove("hidden");
         });
         todoDeleteBtn.addEventListener("click", () =>{
             if(!confirm("Confirm Deleting This TODO")){
@@ -110,11 +123,112 @@ export function render(){
             currentProject.removeTodo(todo);
         });
         detailEsc.addEventListener("click", () =>{
-            hiddenDiv.classList.add("hidden");
+            hidden.classList.add("hidden");
         });
+        document.addEventListener('keydown', function(event){
+            if (event.key === 'Escape'){
+                hidden.classList.add("hidden");
+            }
+        });
+        const todoTitleCopy = document.createElement("div");
+        todoTitleCopy.textContent = "Todo Title: " + todoTitle.textContent;
+        const todoDueCopy = document.createElement("div");
+        todoDueCopy.textContent = "Todo Due Date: " + todoDue.textContent;
+
+        todoTitleCopy.addEventListener('mouseover', function(){
+            this.style.opacity = '0.5';
+        });
+        todoTitleCopy.addEventListener('mouseout', function(){
+            this.style.opacity = '1.0';
+        });
+
+        todoTitleCopy.addEventListener("click", () =>{
+            const inputName = prompt("New Todo name");
+            todo.modifyTitle(inputName);
+            todoTitleCopy.textContent = "Todo Title: " + inputName;
+            render();
+        });
+        todoDueCopy.addEventListener('mouseover', function(){
+            this.style.opacity = '0.5';
+        });
+        todoDueCopy.addEventListener('mouseout', function(){
+            this.style.opacity = '1.0';
+        });
+
+        todoDueCopy.addEventListener("click", () =>{
+            let inputDay;
+            while (inputDay === undefined || !/^\d+$/.test(inputDay)) {
+                inputDay = prompt("Please enter a number:");
+                if (inputDay === null) {
+                    break; 
+                }
+            }
+            if (inputDay !== null) {
+                let finalNumber = Number(inputDay);
+                const dueDate = addDays(new Date(), finalNumber); 
+                todo.modifyDueDate(dueDate);
+                todoDueCopy.textContent = "Due Date: " + dueDate;
+            }
+            render();
+        });
+
+        todoDesc.addEventListener('mouseover', function(){
+            this.style.opacity = '0.5';
+        });
+        todoDesc.addEventListener('mouseout', function(){
+            this.style.opacity = '1.0';
+        });
+
+        todoDesc.addEventListener("click", () =>{
+            const inputName = prompt("New Description");
+            todo.modifyDescription(inputName);
+            todoDesc.textContent = "Description: " + inputName;
+            render();
+        });
+
+        const dialog = document.getElementById('priorityDropDown');
+        const dropdown = document.getElementById('userChoice');
+        todoPrio.addEventListener('mouseover', function(){
+            this.style.opacity = '0.5';
+        });
+        todoPrio.addEventListener('mouseout', function(){
+            this.style.opacity = '1.0';
+        });
+
+        todoPrio.addEventListener("click", () =>{
+            dialog.showModal();
+        });
+
+        dialog.addEventListener('click', (event)=>{
+            const choice = event.target.value;
+            todoPrio.textContent = choice;
+            todo.modifyPriority(choice);
+            render();
+            dialog.close();
+        });
+
+        // const prioData = todo.getPriority();
+        // console.log(prioData);
+        // if(prioData == "High"){
+        //     cardDiv.style.borderColor = "red";
+        // }
+        // if(prioData == "Medium"){
+        //     cardDiv.style.borderColor = "yellow";
+        // }
+        // if(prioData == "Low"){
+        //     cardDiv.style.borderColor = "green";
+        // }
+
+        hiddenDiv.appendChild(todoTitleCopy);
+        hiddenDiv.appendChild(todoDesc);
+        hiddenDiv.appendChild(todoDueCopy);
+        hiddenDiv.appendChild(todoPrio);
         hiddenDiv.appendChild(detailEsc);
+
+        hidden.appendChild(hiddenDiv);
         cardDiv.appendChild(todoDeleteBtn);
         todoContent.appendChild(cardDiv);
-        todoContent.appendChild(hiddenDiv);
+        document.body.appendChild(hidden);
+        
     })
 }

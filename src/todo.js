@@ -1,3 +1,5 @@
+import { addDays } from "date-fns"; 
+
 export class Todo {
     constructor(title, description, dueDate, priority){
         this.title = title;
@@ -19,5 +21,8 @@ export class Todo {
     }
     getTitle(){
         return this.title;
+    }
+    getPriority(){
+        return this.priority;
     }
 }
