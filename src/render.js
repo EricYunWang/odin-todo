@@ -196,28 +196,34 @@ export function render(){
         });
 
         todoPrio.addEventListener("click", () =>{
-            dialog.showModal();
+            if(todo.getPriority() == "High"){
+                todo.modifyPriority("Low");
+                todoPrio.textContent = "Priority: Low"
+                render();
+            }
+            else if(todo.getPriority() == "Low"){
+                todo.modifyPriority("Medium");
+                todoPrio.textContent = "Priority: Medium"
+                render();
+            }
+            else if(todo.getPriority() == "Medium"){
+                todo.modifyPriority("High");
+                todoPrio.textContent = "Priority: High"
+                render();
+            }
         });
 
-        dialog.addEventListener('click', (event)=>{
-            const choice = event.target.value;
-            todoPrio.textContent = choice;
-            todo.modifyPriority(choice);
-            render();
-            dialog.close();
-        });
-
-        // const prioData = todo.getPriority();
-        // console.log(prioData);
-        // if(prioData == "High"){
-        //     cardDiv.style.borderColor = "red";
-        // }
-        // if(prioData == "Medium"){
-        //     cardDiv.style.borderColor = "yellow";
-        // }
-        // if(prioData == "Low"){
-        //     cardDiv.style.borderColor = "green";
-        // }
+        const prioData = todo.getPriority();
+        console.log(prioData);
+        if(prioData == "High"){
+            cardDiv.style.borderColor = "red";
+        }
+        if(prioData == "Medium"){
+            cardDiv.style.borderColor = "yellow";
+        }
+        if(prioData == "Low"){
+            cardDiv.style.borderColor = "green";
+        }
 
         hiddenDiv.appendChild(todoTitleCopy);
         hiddenDiv.appendChild(todoDesc);
