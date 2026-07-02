@@ -1,3 +1,6 @@
+import { projectManager } from "./projectManage.js";
+
+
 export class Project{
     constructor(name){
         this.name = name;
@@ -7,9 +10,13 @@ export class Project{
     }
     addTodo(todo){
         this.todoList.push(todo);
+        projectManager.saveToStorage();
+
     }
     removeTodo(todo){
         this.todoList = this.todoList.filter(item => item !== todo);
+        projectManager.saveToStorage();
+
     }
     getTodos(){
         return this.todoList;
@@ -25,8 +32,10 @@ export class Project{
     }
     setName(newName){
         this.name = newName;
+        projectManager.saveToStorage();
     }
     removeAllTodo(){
         this.todoList.length = 0;
+        projectManager.saveToStorage();
     }
 }

@@ -62,8 +62,11 @@ export function render(){
 
         const modifyBtn = document.createElement("button");
         modifyBtn.textContent = "Modify";
-        modifyBtn.addEventListener("click", () =>{
+        modifyBtn.addEventListener("click", (event) =>{
             const inputName = prompt("New project name");
+            if(inputName == null){
+                return;
+            }
             projects.setName(inputName);
             render();
         });

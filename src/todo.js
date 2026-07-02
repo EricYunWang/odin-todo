@@ -1,4 +1,4 @@
-import { addDays } from "date-fns"; 
+import { projectManager } from "./projectManage.js";
 
 export class Todo {
     constructor(title, description, dueDate, priority){
@@ -9,15 +9,19 @@ export class Todo {
     }
     modifyTitle(title){
         this.title = title;
+        projectManager.saveToStorage();
     }
     modifyDescription(description){
         this.description = description;
+        projectManager.saveToStorage();
     }
     modifyDueDate(dueDate){
         this.dueDate = dueDate;
+        projectManager.saveToStorage();
     }
     modifyPriority(priority){
         this.priority = priority;
+        projectManager.saveToStorage();
     }
     getTitle(){
         return this.title;
