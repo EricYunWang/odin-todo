@@ -20,6 +20,9 @@ export function render(){
         buttonBox.classList.add("buttonBox");
         const projEle = document.createElement("h1");
         projEle.textContent = projects.getName();
+        if(projectManager.getActiveProject() == projects){
+            projEle.style.color = "brown";
+        }
         singleProject.appendChild(projEle);
             
         projEle.addEventListener('mouseover', function(){
@@ -69,6 +72,8 @@ export function render(){
         projectBox.appendChild(singleProject);
     })
     let currentProject = projectManager.getActiveProject();
+    
+
     // ? For optional chaining
     currentProject?.getTodos().forEach(todo =>{
         const cardDiv = document.createElement("div");
@@ -114,14 +119,11 @@ export function render(){
             this.style.opacity = '1.0';
         });
         cardDiv.addEventListener("click", (event) =>{
+            event.preventDefault();
+            event.stopPropagation();
             hidden.classList.remove("hidden");
         });
-        todoDeleteBtn.addEventListener("click", () =>{
-            if(!confirm("Confirm Deleting This TODO")){
-                return;
-            }
-            currentProject.removeTodo(todo);
-        });
+
         detailEsc.addEventListener("click", () =>{
             hidden.classList.add("hidden");
         });
@@ -129,6 +131,15 @@ export function render(){
             if (event.key === 'Escape'){
                 hidden.classList.add("hidden");
             }
+        });
+        todoDeleteBtn.addEventListener("click", (event) =>{
+            event.preventDefault();
+            event.stopPropagation();
+            if(!confirm("Confirm Deleting This TODO")){
+                return;
+            }
+            currentProject.removeTodo(todo);
+            render();
         });
         const todoTitleCopy = document.createElement("div");
         todoTitleCopy.textContent = "Todo Title: " + todoTitle.textContent;
