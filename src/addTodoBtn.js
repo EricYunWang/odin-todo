@@ -1,14 +1,12 @@
 import {render} from "./render.js";
 import { Todo } from "./todo.js";
 import { projectManager } from "./projectManage.js";
-import { Project } from "./project.js";
 import { addDays } from "date-fns";
 
 const addTodoBtn = document.querySelector(`#addTodo`);
 
 const dialog = document.getElementById('todoDialog');
 const closeBtn = document.getElementById('closeDialogBtnTodo');
-const submitBtn = document.getElementById('submitDialogBtnTodo');
 const form = document.getElementById('myTodoForm');
 const titleInput = document.getElementById('title');
 const descInput = document.getElementById('description');
@@ -29,7 +27,6 @@ form.addEventListener('submit', function(event){
     const dueDate = addDays(new Date(), dueDatedata); 
     
     let newTodo = new Todo (title, description, dueDate, select);
-    console.log(newTodo);
     if(projectManager.getActiveProject() == undefined){
         alert("Add a Project first!");
         return;

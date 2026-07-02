@@ -46,7 +46,6 @@ export class projectManage{
         try {
             const parsedProjects = JSON.parse(rawData);
             
-            // Loop and reconstruct class instances explicitly
             this.projects = parsedProjects.map(projData => {
                 const project = new Project(projData.name);
                 
@@ -63,7 +62,6 @@ export class projectManage{
             });
         } catch (error) {
             console.error("Failed to parse storage data:", error);
-            // this.projects = [new Project("Default Project")];
         }
     }
 }

@@ -5,19 +5,11 @@ import { render } from "./render.js";
 const addProjectBtn = document.querySelector(`#addProj`);
 const dialog = document.getElementById('projectDialog');
 const closeBtn = document.getElementById('closeDialogBtn');
-const submitBtn = document.getElementById('submitDialogBtn');
 const form = document.getElementById('myForm');
 const myInput = document.getElementById('inputBox');
 
 addProjectBtn.addEventListener('click', () => dialog.showModal());
 closeBtn.addEventListener('click', () => dialog.close());
-
-// addProjectBtn.addEventListener('click', function() {
-//     let project2 = new Project("p2");
-//     projectManager.addProject(project2);
-//     projectManager.setActiveProject(project2);
-//     render();
-// });
 
 form.addEventListener('submit', function(event){
     event.preventDefault();
