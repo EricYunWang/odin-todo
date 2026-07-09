@@ -14,6 +14,9 @@ export function renderProjects(){
         singleProject.classList.add("singleProjectBox");
         const projEle = document.createElement("h1");
         projEle.textContent = projects.getName();
+        projEle.style.whiteSpace = "nowrap";
+        projEle.style.overflow = "hidden";
+        projEle.style.textOverflow = "ellipsis";
         if(projectManager.getActiveProject() == projects){
             projEle.style.color = "brown";
         }
